@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>LED Control</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/static/app.css">
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 640px; margin: 2rem auto; }
+    button { padding: .6rem 1rem; margin-right: .5rem; }
+    .state { display: inline-block; padding: .2rem .5rem; border-radius: .4rem; background:#eee; }
+  </style>
+</head>
+<body>
+  <h1>LED Control</h1>
+  <p>Huidige status: <span id="state" class="state">{{ state }}</span></p>
+  <p>
+    <button id="on">Aan</button>
+    <button id="off">Uit</button>
+  </p>
+  <script>
+    async function setLed(action) {
+      const res = await fetch('/led', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      document.getElementById('state').textContent = data.state;
+    }
+    document.getElementById('on').addEventListener('click', () => setLed('on'));
+    document.getElementById('off').addEventListener('click', () => setLed('off'));
+  </script>
+</body>
+</html>
